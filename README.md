@@ -8,6 +8,10 @@ Python API tests for URL shortening, redirects, expiration, authentication and M
   </a>
 </p>
 
+## Compatibility
+
+The [current API](https://github.com/Sunagatov/URL-Shortener/tree/development/backend) lives in the URL Shortener monorepo. This suite predates that layout. Record the backend commit with each test run and compare endpoint paths before relying on the results.
+
 ## Test areas
 
 - Creating short URLs and rejecting invalid inputs.
@@ -73,16 +77,3 @@ allure serve allure-results
 - [API/TEST](API/TEST): test cases and data-cleanup fixtures.
 - [API/FRAMEWORK](API/FRAMEWORK): endpoint clients, assertions, MongoDB access and tools.
 - [API/DATA](API/DATA): positive and negative test inputs.
-
-This is a separate QA suite. Compare its endpoint clients with the target
-[URL-Shortener](https://github.com/Sunagatov/URL-Shortener) version when APIs change.
-
-## ☕ Support the project
-
-If this project helps you learn or build, you can support its development.
-
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
