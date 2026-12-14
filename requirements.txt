@@ -1,7 +1,7 @@
 allure-pytest==2.13.5
 allure-python-commons==2.13.5
 attrs==24.2.0
-certifi==2024.8.30
+certifi==2026.11.20
 charset-normalizer==3.3.2
 colorama==0.4.6
 curlify==2.2.1
