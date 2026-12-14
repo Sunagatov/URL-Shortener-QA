@@ -51,9 +51,19 @@ The fixtures load `.env` using python-dotenv and require `MONGODB_URI` during
 test collection. The API and database must describe the same test deployment.
 Keep credentials out of commits.
 
+## Check collection without running fixtures
+
+The [CI check](.github/workflows/environment.yml) installs the dependencies and
+collects tests without connecting to a live service. To repeat collection locally
+from the repository root in a POSIX shell, run
+
+```sh
+MONGODB_URI=mongodb://127.0.0.1:1 PYTHON_DOTENV_DISABLED=1 python -m pytest -o addopts= --collect-only -qq API/TEST
+```
+
 ## Run
 
-From the repository root:
+Use your disposable API and database settings for a real test run.
 
 ```bash
 python -m pytest API/TEST
@@ -64,7 +74,7 @@ and a five-second retry delay. For a smaller run, pass a test file or use `-k`.
 
 ## View results
 
-Install the [Allure CLI](https://allurereport.org/docs/gettingstarted/installation/)
+Install the [Allure CLI](https://allurereport.org/docs/v2/install/)
 separately, then serve the existing result directory:
 
 ```bash
