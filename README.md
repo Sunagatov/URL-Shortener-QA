@@ -10,7 +10,16 @@ Python API tests for URL shortening, redirects, expiration, authentication and M
 
 ## Compatibility
 
-The [current API](https://github.com/Sunagatov/URL-Shortener/tree/development/backend) lives in the URL Shortener monorepo. This suite predates that layout. Record the backend commit with each test run and compare endpoint paths before relying on the results.
+The [current backend](https://github.com/Sunagatov/URL-Shortener/tree/development/backend)
+and this test suite have different defaults. Before running tests, point
+[`configs.py`](configs.py) at a disposable local deployment. The checked-in
+host and database name are for an older deployment.
+
+The [redirect tests](API/TEST/test_redirection_to_original_url.py) expect an
+immediate HTTP 302. The [current redirect handler](https://github.com/Sunagatov/URL-Shortener/blob/development/backend/src/main/kotlin/com/zufar/urlshortener/urls/controller/UrlRedirectController.kt)
+can return an HTTP 200 confirmation page first. The suite creates links
+anonymously, which triggers this check by default. Record the backend revision
+and redirect policy when interpreting failures.
 
 ## Test areas
 
@@ -41,15 +50,17 @@ short links, then delete records during cleanup.
 
 | Setting | Location | Purpose |
 | --- | --- | --- |
-| `HOST` | `configs.py` | Backend API base URL |
-| `MONGODB_DATABASE` | `configs.py` | Test database name |
-| `MONGODB_COLLECTION_URL` | `configs.py` | URL collection |
-| `MONGODB_COLLECTION_USER` | `configs.py` | User collection |
+| `HOST` | `configs.py` | API origin, e.g. `http://localhost:8080`. The [clients](API/FRAMEWORK/api_endpoints) append `/api/v1/…`. |
+| `MONGODB_DATABASE` | `configs.py` | Match the backend database name (default `urlshortener`) |
+| `MONGODB_COLLECTION_URL` | `configs.py` | URL collection (`url_mappings`) |
+| `MONGODB_COLLECTION_USER` | `configs.py` | User collection (`user_details`) |
 | `MONGODB_URI` | Environment or local `.env` | MongoDB connection string |
 
 The fixtures load `.env` using python-dotenv and require `MONGODB_URI` during
 test collection. The API and database must describe the same test deployment.
-Keep credentials out of commits.
+Use the MongoDB port published by your [local setup](https://github.com/Sunagatov/URL-Shortener#develop-modules-directly).
+The root Compose stack uses port `27017` and the backend-only stack defaults to
+`27018`. Keep credentials out of commits.
 
 ## Check collection without running fixtures
 
