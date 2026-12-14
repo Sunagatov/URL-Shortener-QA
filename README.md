@@ -24,8 +24,7 @@ The [current API](https://github.com/Sunagatov/URL-Shortener/tree/development/ba
 
 ## Install
 
-Use a virtual environment with a Python version supported by the pinned
-dependencies, then install from [requirements.txt](requirements.txt):
+Use Python 3.12 in a virtual environment with the [pinned dependencies](requirements.txt).
 
 ```bash
 python -m venv .venv
