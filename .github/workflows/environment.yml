@@ -25,3 +25,8 @@ jobs:
           python -m pip check
           python -c "import allure, dotenv, hamcrest, pymongo, pytest, requests"
           python -m compileall -q API
+      - name: Collect tests without running service fixtures
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:1
+          PYTHON_DOTENV_DISABLED: "1"
+        run: python -m pytest -o addopts= --collect-only -qq API/TEST
