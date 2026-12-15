@@ -1,12 +1,34 @@
-# URL Shortener QA
+<div align="center">
+  <h1>URL Shortener QA</h1>
+  <p><strong>🧪 Test link creation, redirects, expiry, authentication and MongoDB persistence with Python.</strong></p>
+  <p>
+    <a href="#compatibility">⚠️ Compatibility</a> ·
+    <a href="#install">📥 Install</a> ·
+    <a href="#view-results">📊 Results</a> ·
+    <a href="https://github.com/Sunagatov/URL-Shortener/tree/development/backend">🔗 Current API</a> ·
+    <a href="https://github.com/Sunagatov/URL-Shortener-QA/issues">🐛 Issues</a>
+  </p>
+  <p>
+    <a href="requirements.txt"><img alt="Python" src="https://img.shields.io/badge/Python-245CA6?style=flat-square"></a>
+    <a href="pytest.ini"><img alt="pytest" src="https://img.shields.io/badge/pytest-106C70?style=flat-square"></a>
+  </p>
+  <p>
+    <a href="https://buymeacoffee.com/lucky_1uck">
+      <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
+    </a>
+  </p>
+</div>
 
-Python API tests for URL shortening, redirects, expiration, authentication and MongoDB persistence.
+## 🧭 Choose a test path
 
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
+| Goal | Start here | What to check |
+| --- | --- | --- |
+| Inspect the suite without a running API | [Collect tests](#check-collection-without-running-fixtures) | pytest lists test cases without executing fixtures |
+| Check a newly created link | [Creation tests](API/TEST/test_create_short_url.py) | Compare the returned link with the submitted URL |
+| Investigate a redirect | [Redirect tests](API/TEST/test_redirection_to_original_url.py) | Check for a confirmation page before expecting HTTP 302 |
+| Check time limits | [Expiry tests](API/TEST/test_expiration_time.py) | Compare the expiry settings with your local deployment |
+
+Use a disposable API and database for the last three checks. Review the host and database settings before running any fixtures.
 
 ## Compatibility
 
