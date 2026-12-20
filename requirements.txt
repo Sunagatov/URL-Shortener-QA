@@ -4,7 +4,7 @@ attrs==26.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 colorama==0.4.6
-curlify==2.2.1
+curlify==3.0.0
 dnspython==2.9.2
 idna==3.22
 iniconfig==2.3.1
