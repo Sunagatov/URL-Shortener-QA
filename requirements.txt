@@ -10,7 +10,7 @@ idna==3.22
 iniconfig==2.3.1
 packaging==24.1
 pluggy==1.7.0
-Pygments==2.21.0
+Pygments==2.21.1
 PyHamcrest==2.1.0
 pymongo==4.20.3
 pytest==9.2.0
@@ -19,4 +19,4 @@ python-dateutil==2.9.0.post0
 python-dotenv==1.2.4
 requests==2.34.2
 six==1.17.0
-urllib3==2.8.0
+urllib3==2.8.1
